@@ -25,9 +25,13 @@ public class BebidaController {
     private BebidaService service;
     @PostMapping("/adicionar")
     @Transactional
-    public ResponseEntity adicionaBebida(@RequestBody @Valid DadosCadastroBebida dados,
+    public ResponseEntity<?> adicionaBebida(@RequestBody @Valid DadosCadastroBebida dados,
                                          UriComponentsBuilder uriBuilder) {
         DadosDetalhamentoBebida bebida = service.salvar(dados);
+
+        if (bebida == null) {
+            return ResponseEntity.badRequest().body("Falha ao criar bebida");
+        }
 
         var uri = uriBuilder.path("/bebidas/{id}").buildAndExpand(bebida.id()).toUri();
 
