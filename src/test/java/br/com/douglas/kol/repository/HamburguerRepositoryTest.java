@@ -1,11 +1,13 @@
 package br.com.douglas.kol.repository;
 
 import br.com.douglas.kol.dto.hamburguer.DadosCadastroHamburguer;
+import br.com.douglas.kol.integration.testcontainers.AbstractIntegrationTest;
 import br.com.douglas.kol.model.Hamburguer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
@@ -20,7 +22,8 @@ import static org.junit.jupiter.api.Assertions.*;
 @DataJpaTest
 @ActiveProfiles("tests")
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
-class HamburguerRepositoryTest {
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+class HamburguerRepositoryTest extends AbstractIntegrationTest {
 
     @Autowired
     HamburguerRepository repository;

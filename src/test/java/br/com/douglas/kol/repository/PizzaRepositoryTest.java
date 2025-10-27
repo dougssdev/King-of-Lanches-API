@@ -1,6 +1,7 @@
 package br.com.douglas.kol.repository;
 
 import br.com.douglas.kol.dto.pizza.DadosCadastroPizza;
+import br.com.douglas.kol.integration.testcontainers.AbstractIntegrationTest;
 import br.com.douglas.kol.model.Pizza;
 import br.com.douglas.kol.model.pedido.Pedido;
 import jakarta.persistence.EntityManager;
@@ -9,6 +10,7 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.ActiveProfiles;
 
@@ -22,7 +24,8 @@ import static org.mockito.Mockito.when;
 
 @DataJpaTest
 @ActiveProfiles("tests")
-class PizzaRepositoryTest {
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+class PizzaRepositoryTest extends AbstractIntegrationTest {
 
     @Autowired
     PizzaRepository repository;
@@ -63,17 +66,6 @@ class PizzaRepositoryTest {
         List<Pizza> pizzaList = repository.findPizzaIn(ids);
 
         Assertions.assertThat(pizzaList.isEmpty()).isFalse();
-    }
-
-    @Test
-    @DisplayName("Display name")
-    void testPizzaIdList_When_FindPizzaIn_ShouldReturnNull() {
-        //Given
-
-
-        //When
-
-        //Then
     }
 
     //Metodo para criar a pizza
